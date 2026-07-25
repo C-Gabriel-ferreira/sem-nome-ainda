@@ -1,0 +1,21 @@
+# Freebuff
+.freebuff/
+desktop.db
+desktop.db-shm
+desktop.db-wal
+
+# Windows
+Thumbs.db
+*.lnk
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (se futuramente usar npm)
+node_modules/

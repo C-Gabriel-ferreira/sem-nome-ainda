@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Fighting Engine</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Fonte pixel art via Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Tela de Menu Principal -->
+        <div id="main-menu" class="screen active">
+            <h1 class="game-title">FIGHTING<br>ENGINE</h1>
+            <div class="menu-options">
+                <!-- Modo Campanha (Desabilitado visualmente por enquanto) -->
+                <button id="btn-campaign" class="menu-btn" disabled title="Em breve">Modo Campanha (Breve)</button>
+                <button id="btn-multiplayer" class="menu-btn">Multiplayer</button>
+                <button id="btn-custom" class="menu-btn">Importar Personagem</button>
+                <button id="btn-settings" class="menu-btn">Configurações</button>
+            </div>
+        </div>
+
+        <!-- Tela de Sub-Menu Multiplayer -->
+        <div id="multiplayer-menu" class="screen hidden">
+            <h2 class="screen-title">Multiplayer</h2>
+            <div class="menu-options">
+                <button id="btn-pvp" class="menu-btn">Player vs Player</button>
+                <button id="btn-pve" class="menu-btn">Player vs CPU</button>
+                <button id="btn-eve" class="menu-btn">CPU vs CPU</button>
+                <button class="menu-btn btn-back">Voltar</button>
+            </div>
+        </div>
+
+        <!-- Tela de Upload de Personagem (MUGEN) -->
+        <div id="custom-menu" class="screen hidden">
+            <h2 class="screen-title">Adicionar Lutador (Estilo MUGEN)</h2>
+            <div class="settings-content">
+                <p style="font-size: 10px; line-height: 1.5; color: #aaa; text-align: center; margin-bottom: 20px;">
+                    Faça o upload da sua Imagem (Sprite Sheet) e do arquivo de mapeamento (.json).
+                </p>
+                <div class="setting-item">
+                    <label>Imagem (Sprite Sheet):</label>
+                    <input type="file" id="file-sprite" accept="image/*" style="font-size: 10px; width: 250px;">
+                </div>
+                <div class="setting-item">
+                    <label>Arquivo de Dados (JSON):</label>
+                    <input type="file" id="file-json" accept=".json" style="font-size: 10px; width: 250px;">
+                </div>
+                <div class="setting-item" style="justify-content: center; margin-top: 20px;">
+                    <button class="menu-btn" id="btn-load-character">Carregar Personagem no P1</button>
+                </div>
+                <div id="upload-status" style="color: #00ff00; font-size: 12px; text-align: center; height: 15px;"></div>
+            </div>
+            <div class="menu-options mt-4">
+                <button class="menu-btn btn-back">Voltar</button>
+            </div>
+        </div>
+
+        <!-- Tela de Seleção de Personagens -->
+        <div id="char-select" class="screen hidden">
+            <h2 class="screen-title">SELECIONE O LUTADOR</h2>
+            <div class="char-select-wrapper">
+                <!-- P1 escolhendo -->
+                <div class="char-preview" id="p1-preview">
+                    <div class="char-preview-box" id="p1-char-box"></div>
+                    <div class="char-preview-name" id="p1-char-name">???</div>
+                    <div class="char-preview-origin" id="p1-char-origin"></div>
+                    <div class="char-preview-label">P1</div>
+                </div>
+
+                <!-- Grade de lutadores -->
+                <div class="char-grid" id="char-grid"></div>
+
+                <!-- P2 escolhendo -->
+                <div class="char-preview" id="p2-preview">
+                    <div class="char-preview-box" id="p2-char-box"></div>
+                    <div class="char-preview-name" id="p2-char-name">???</div>
+                    <div class="char-preview-origin" id="p2-char-origin"></div>
+                    <div class="char-preview-label">P2</div>
+                </div>
+            </div>
+            <div class="char-select-status" id="char-select-status">P1: Escolha seu lutador</div>
+            <div class="menu-options mt-4" style="flex-direction:row; gap:20px; width:auto;">
+                <button class="menu-btn btn-back" id="btn-char-back">Voltar</button>
+                <button class="menu-btn" id="btn-char-confirm" disabled>LUTAR!</button>
+            </div>
+        </div>
+
+        <!-- Tela de Configurações -->
+        <div id="settings-menu" class="screen hidden">
+            <h2 class="screen-title">Configurações</h2>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label>Qualidade do Jogo:</label>
+                    <select id="sel-quality">
+                        <option value="high">Alta (60 FPS, Efeitos)</option>
+                        <option value="low">Baixa (Desempenho Máximo)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Volume Principal:</label>
+                    <input type="range" id="rng-volume" min="0" max="100" value="50">
+                </div>
+                <div class="setting-item">
+                    <label>Controles:</label>
+                    <button class="menu-btn small" id="btn-config-keys">Mapear Teclado / Joystick</button>
+                </div>
+            </div>
+            <div class="menu-options mt-4">
+                <button class="menu-btn btn-back">Voltar</button>
+            </div>
+        </div>
+
+        <!-- Interface de Combate (HUD) -->
+        <div id="game-hud" class="hidden">
+            <!-- Barra Player 1 -->
+            <div class="player-bar-container p1-container">
+                <div class="player-name">P1</div>
+                <div class="health-bar-bg">
+                    <div id="playerHealth" class="health-bar"></div>
+                </div>
+            </div>
+            <!-- Tempo -->
+            <div id="timer">99</div>
+            <!-- Barra Player 2 -->
+            <div class="player-bar-container p2-container">
+                <div class="player-name">P2</div>
+                <div class="health-bar-bg">
+                    <div id="enemyHealth" class="health-bar" style="justify-content: flex-end;"></div>
+                </div>
+            </div>
+            <!-- Texto central (Vitória, KO) -->
+            <div id="display-text"></div>
+        </div>
+
+        <!-- Tela de Pausa -->
+        <div id="pause-menu" class="screen hidden" style="background-color: rgba(0,0,0,0.85); z-index: 20;">
+            <h2 class="screen-title">PAUSADO</h2>
+            <div class="menu-options">
+                <button id="btn-resume" class="menu-btn">Retomar Partida</button>
+                <button id="btn-pause-settings" class="menu-btn">Configurações</button>
+                <button id="btn-quit" class="menu-btn">Sair para o Lobby</button>
+            </div>
+        </div>
+
+        <!-- Canvas do Jogo em si, escondido enquanto estamos no menu -->
+        <canvas id="game-canvas" width="1024" height="576" class="hidden"></canvas>
+    </div>
+
+    <!-- Scripts do jogo -->
+    <script src="js/utils.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/characters.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/charselect.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>

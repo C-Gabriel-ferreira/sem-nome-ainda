@@ -1,0 +1,27 @@
+{
+    "name": "Ryu",
+    "description": "Arquivo de Exemplo para a Engine MUGEN. Mapeie os quadros (frames) de acordo com a imagem que você enviou.",
+    "animations": {
+        "idle": {
+            "imageSrc": "", 
+            "framesMax": 5, 
+            "frames": [
+                { "x": 0, "y": 0, "width": 50, "height": 100 },
+                { "x": 50, "y": 0, "width": 50, "height": 100 },
+                { "x": 100, "y": 0, "width": 50, "height": 100 },
+                { "x": 150, "y": 0, "width": 50, "height": 100 },
+                { "x": 200, "y": 0, "width": 50, "height": 100 }
+            ]
+        },
+        "walk": {
+            "framesMax": 6,
+            "frames": [
+                { "x": 0, "y": 100, "width": 50, "height": 100 }
+            ]
+        },
+        "punch": {
+            "framesMax": 3,
+            "frames": []
+        }
+    }
+}
